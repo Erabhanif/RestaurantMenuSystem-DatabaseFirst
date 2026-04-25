@@ -1,0 +1,49 @@
+﻿@model IEnumerable<RestaurantMenuSystem.Models.MenuItem>
+
+@{
+    ViewData["Title"] = "Our Delicious Menu";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Explore Our Menu</h1>
+        <p class="lead text-muted">Fresh ingredients, amazing taste!</p>
+        <hr class="w-25 mx-auto" />
+    </div>
+
+    <div class="d-flex justify-content-center gap-2 mb-5">
+        <a asp-action="Index" asp-route-category="Appetizers" class="btn btn-outline-primary rounded-pill px-4">Appetizers</a>
+        <a asp-action="Index" asp-route-category="Main Course" class="btn btn-outline-primary rounded-pill px-4">Main Course</a>
+        <a asp-action="Index" asp-route-category="Desserts" class="btn btn-outline-primary rounded-pill px-4">Desserts</a>
+        <a asp-action="Index" class="btn btn-primary rounded-pill px-4">Show All</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 shadow border-0 rounded-3 overflow-hidden">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h4 class="card-title fw-bold m-0">@item.Name</h4>
+                            <span class="badge bg-success rounded-pill px-3 py-2">$@item.Price</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            <i class="bi bi-tag-fill me-1"></i> @item.Category
+                        </p>
+                        <p class="card-text text-secondary">@item.Description</p>
+                    </div>
+                    <div class="card-footer bg-light border-0 p-3 d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">View Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-action="Create" class="btn btn-lg btn-success shadow px-5">Add New Item</a>
+    </div>
+</div>
